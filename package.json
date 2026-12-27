@@ -1,0 +1,14 @@
+{
+  "name": "b2b-website-contact-tech-enricher",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Bulk B2B Website Email, Social, Ad Pixel & Tech-Stack Enricher",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.3.2",
+    "cheerio": "^1.0.0"
+  }
+}

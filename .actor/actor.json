@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "b2b-website-contact-tech-enricher",
+  "title": "Bulk B2B Website Email, Social, Ad Pixel & Tech-Stack Enricher",
+  "description": "Enrich 1,000-10,000+ B2B domains in minutes: extracts verified contact emails, phone numbers, social links (LinkedIn, IG, FB, X, TikTok), CMS/e-commerce platform (Shopify, WordPress, Webflow), and ad pixels (Meta, Google Ads, TikTok, Klaviyo).",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

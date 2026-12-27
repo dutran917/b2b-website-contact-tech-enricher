@@ -1,0 +1,36 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "leads": {
+      "title": "Enriched B2B Domains, Contacts & Tech Stack",
+      "transformation": {
+        "fields": [
+          "domain",
+          "companyTitle",
+          "emails",
+          "phones",
+          "platformCms",
+          "installedPixels",
+          "missingAdPixels",
+          "linkedinUrl",
+          "instagramUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Domain", "format": "text" },
+          "companyTitle": { "label": "Company / Site Title", "format": "text" },
+          "emails": { "label": "Verified Emails", "format": "array" },
+          "phones": { "label": "Phone Numbers", "format": "array" },
+          "platformCms": { "label": "CMS / E-Com Platform", "format": "text" },
+          "installedPixels": { "label": "Installed Pixels & Tools", "format": "array" },
+          "missingAdPixels": { "label": "Missing Ad Pixels (Agency Pitch)", "format": "array" },
+          "linkedinUrl": { "label": "LinkedIn", "format": "link" },
+          "instagramUrl": { "label": "Instagram", "format": "link" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Enriched B2B Leads Dataset",
+  "description": "Enriched company domains with contact emails, phones, social profiles, CMS/tech stack, and installed/missing ad pixels.",
+  "properties": {
+    "leads": {
+      "type": "string",
+      "title": "Enriched B2B Leads Table",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=leads"
+    },
+    "results": {
+      "type": "string",
+      "title": "Full Enriched Leads JSON / CSV Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

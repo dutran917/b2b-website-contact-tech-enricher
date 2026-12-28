@@ -1,15 +1,29 @@
-# Bulk B2B Website Email, Social, Ad Pixel & Tech-Stack Enricher
+# B2B Email & Ad Pixel Enricher (Bulk Website Contact, CMS & Tech Scraper)
 
-Enrich **1,000 to 10,000+ company domains per run** with verified business emails, phone numbers, social media profiles, CMS / E-Commerce platform detection, and installed vs. missing advertising pixels (`Meta Pixel`, `Google Ads / GA4`, `TikTok Pixel`, `Klaviyo`, `HubSpot`).
+> **Actively Maintained • Clay / n8n / Make / MCP Ready • Chrome TLS + Apify Proxy Fallback**
 
-## Built for B2B Agencies, Clay / n8n Workflows & SDR Teams
+Enrich **100 to 10,000+ company websites in parallel** with verified business emails, phone numbers, social media profiles, CMS platform detection (`Shopify`, `WordPress`, `Webflow`, `Next.js`), and **missing advertising pixel signals** (`Meta Pixel`, `Google Tag / GA4`, `TikTok Pixel`, `LinkedIn Insight`, `Klaviyo`).
 
-- **High-Speed Bulk Concurrency:** Default 12 parallel HTTP workers enrich ~1,000 domains in under 2 minutes with zero browser overhead.
-- **Automatic `/contact` & `/about` Deep Discovery:** Follows internal contact/about/impressum links when emails aren't exposed on the homepage.
-- **Ad-Agency Qualification Signals (`missingAdPixels`):** Instantly filter Shopify, WordPress, or Webflow businesses that are running without a Meta Pixel, TikTok Pixel, or Klaviyo!
-- **Fair Pay-Per-Event Pricing:** You are ONLY charged (`LEAD_DOMAIN_ENRICHED`) for reachable live domains pushed to your dataset — dead/offline domains cost `$0`.
+---
 
-## Sample Output JSON
+## 💰 Transparent Pay-Per-Event Pricing (1,000 Domains Free With Monthly Apify Credit)
+
+| Event | Free Tier Price | Starter / Scale / Business Discounts | 1,000 Domains Cost |
+|---|---|---|---|
+| `LEAD_DOMAIN_ENRICHED` | **$0.005 / domain** | `$4.50` / `$4.00` / `$3.50` per 1,000 | **$5.00** *(covered by Apify's free $5/mo credit)* |
+| Dead / Unreachable Domains | **$0.00** | **$0.00** | **$0.00** *(never charged)* |
+
+---
+
+## 🚀 Built for Lead-Gen Agencies, Clay Tables & Outbound SDRs
+
+- **12x Parallel Chrome-TLS Workers:** Enriches ~1,000 domains in under 2 minutes without expensive headless browser compute overhead.
+- **Smart `/contact` & `/about` Subpage Follow:** Automatically crawls discovered `/contact`, `/contact-us`, `/about`, or `/impressum` pages when no email appears on the homepage.
+- **High-Intent Ad Agency Signals (`missingAdPixels`):** Instantly segment Shopify or local SMB domains running **without** a Meta Pixel, Google Analytics/Ads tag, or TikTok Pixel.
+
+---
+
+## 📦 Sample JSON Output
 
 ```json
 {
@@ -22,17 +36,24 @@ Enrich **1,000 to 10,000+ company domains per run** with verified business email
   "installedPixels": ["Google Tag Manager", "LinkedIn Insight Tag"],
   "missingAdPixels": ["Meta / Facebook Pixel", "TikTok Pixel"],
   "linkedinUrl": "https://www.linkedin.com/company/elevenlabsio",
-  "twitterXUrl": "https://x.com/elevenlabsio"
+  "twitterXUrl": "https://x.com/elevenlabsio",
+  "youtubeUrl": "https://www.youtube.com/@elevenlabsio",
+  "enrichedAt": "2026-12-28T02:15:04.221Z"
 }
 ```
 
 ---
 
-## 🔗 Related Bulk B2B Cloud APIs & Free Tools by [@dutran917](https://apify.com/dutran917)
+## 🔌 Connect to Clay, n8n, Make & Claude/Cursor MCP
 
-- **[Bulk B2B Website Email, Social & Tech Stack Enricher](https://apify.com/dutran917/b2b-website-contact-tech-enricher)** — Enrich 100–10,000+ company domains with verified emails, socials, CMS & missing ad pixels (`$5.00 / 1,000` domains).
-- **[Bulk Shopify Store Product Catalog, Pricing & Stock Spy](https://apify.com/dutran917/shopify-product-catalog-price-spy)** — Extract complete product catalogs, variant prices, discounts & stock from 1–500+ Shopify stores (`$1.50 / 1,000` products).
-- **[Bulk Website & Docs Sitemap-to-Markdown RAG Extractor](https://apify.com/dutran917/sitemap-to-markdown-rag-extractor)** — Convert documentation sites & sitemaps into clean, token-counted LLM Markdown for RAG & Vector DBs (`$3.00 / 1,000` pages).
-- **[AI-SEO / GEO Citation Auditor & llms.txt Bulk Generator](https://apify.com/dutran917/apify-geo-llmstxt-auditor)** — Audit 16 AI crawlers, score GEO readiness (0–100) & generate `/llms.txt` in bulk (`$15.00 / 1,000` pages).
-- **[YouTube Outlier Video, Viral Velocity & Hook Formula Finder](https://apify.com/dutran917/apify-youtube-outlier-analyzer)** — Extract 3x–20x breakout YouTube outlier videos & title hook formulas without an API key (`$5.00 / 1,000` outliers).
-- **[Free Creator Calculators & Full B2B API Comparison Matrix](https://dutran917.github.io/tools/apify-b2b-cloud-apis/)** • **[Structured Pricing (`/pricing.md`)](https://dutran917.github.io/tools/pricing.md)**
+- **Clay / n8n / Make.com:** Call `POST https://api.apify.com/v2/acts/dutran917~b2b-website-contact-tech-enricher/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN` with `{"domains":["example.com"],"crawlContactPages":true}` to enrich Google Maps, Apollo, or CSV domain exports in real time.
+- **Claude / Cursor MCP:** Connect `https://mcp.apify.com?actors=dutran917/b2b-website-contact-tech-enricher` with header `Authorization: Bearer YOUR_APIFY_API_TOKEN`.
+
+---
+
+## 🔗 Companion B2B Cloud APIs & Free Tools by [@dutran917](https://apify.com/dutran917)
+- **[AI-SEO & llms.txt Auditor](https://apify.com/dutran917/apify-geo-llmstxt-auditor)** (`$15.00 / 1k` pages)
+- **[YouTube Outlier & Hook Finder](https://apify.com/dutran917/apify-youtube-outlier-analyzer)** (`$5.00 / 1k` outliers)
+- **[Shopify Price & Catalog Scraper](https://apify.com/dutran917/shopify-product-catalog-price-spy)** (`$1.50 / 1k` products)
+- **[Sitemap to Markdown RAG Crawler](https://apify.com/dutran917/sitemap-to-markdown-rag-extractor)** (`$3.00 / 1k` pages)
+- **[Full B2B API Guide](https://dutran917.github.io/tools/apify-b2b-cloud-apis/)** • **[Structured Pricing (`/pricing.md`)](https://dutran917.github.io/tools/pricing.md)**

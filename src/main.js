@@ -1,5 +1,19 @@
 import { Actor } from 'apify';
 import * as cheerio from 'cheerio';
+import { gotScraping } from 'got-scraping';
+
+let cachedProxyConfig = undefined;
+async function getProxyUrl() {
+  try {
+    if (cachedProxyConfig === undefined) {
+      cachedProxyConfig = (await Actor.createProxyConfiguration()) || null;
+    }
+    return cachedProxyConfig ? await cachedProxyConfig.newUrl() : undefined;
+  } catch {
+    cachedProxyConfig = null;
+    return undefined;
+  }
+}
 
 async function safeCharge(eventName, count = 1) {
   if (!count || count <= 0) return;
@@ -12,22 +26,34 @@ async function safeCharge(eventName, count = 1) {
   }
 }
 
-async function fetchHtml(url, timeoutMs = 9500) {
-  try {
-    const res = await fetch(url, {
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-      },
-      redirect: 'follow',
-      signal: AbortSignal.timeout(timeoutMs),
-    });
-    if (!res.ok) return null;
-    return { finalUrl: res.url || url, html: await res.text() };
-  } catch {
-    return null;
+async function fetchHtml(url, timeoutMs = 11000) {
+  for (const useProxy of [false, true]) {
+    try {
+      const proxyUrl = useProxy ? await getProxyUrl() : undefined;
+      if (useProxy && !proxyUrl) break;
+      const res = await gotScraping({
+        url,
+        proxyUrl,
+        timeout: { request: timeoutMs },
+        followRedirect: true,
+        throwHttpErrors: false,
+        headerGeneratorOptions: {
+          browsers: [{ name: 'chrome', minVersion: 128 }],
+          devices: ['desktop'],
+          operatingSystems: ['macos', 'windows'],
+        },
+      });
+      const body = String(res.body || '');
+      const isCf = (res.statusCode === 403 || res.statusCode === 429) && /cf-mitigated|Just a moment/i.test(body);
+      if (isCf && !useProxy) continue;
+      if (res.statusCode >= 200 && res.statusCode < 400 && body) {
+        return { finalUrl: res.url || url, html: body };
+      }
+    } catch {
+      if (!useProxy) continue;
+    }
   }
+  return null;
 }
 
 function detectTechAndPixels(rawHtml) {

@@ -3,12 +3,15 @@ import * as cheerio from 'cheerio';
 import { gotScraping } from 'got-scraping';
 
 let cachedProxyConfig = undefined;
-async function getProxyUrl() {
+async function getDatacenterProxyUrl() {
   try {
     if (cachedProxyConfig === undefined) {
       cachedProxyConfig = (await Actor.createProxyConfiguration()) || null;
     }
-    return cachedProxyConfig ? await cachedProxyConfig.newUrl() : undefined;
+    if (!cachedProxyConfig) return undefined;
+    const url = await cachedProxyConfig.newUrl();
+    if (/RESIDENTIAL|GOOGLE_SERP/i.test(String(url || ''))) return undefined;
+    return url;
   } catch {
     cachedProxyConfig = null;
     return undefined;
@@ -26,15 +29,16 @@ async function safeCharge(eventName, count = 1) {
   }
 }
 
-async function fetchHtml(url, timeoutMs = 11000) {
+async function fetchHtml(url, timeoutMs = 7500) {
   for (const useProxy of [false, true]) {
     try {
-      const proxyUrl = useProxy ? await getProxyUrl() : undefined;
+      const proxyUrl = useProxy ? await getDatacenterProxyUrl() : undefined;
       if (useProxy && !proxyUrl) break;
       const res = await gotScraping({
         url,
         proxyUrl,
         timeout: { request: timeoutMs },
+        retry: { limit: 0 },
         followRedirect: true,
         throwHttpErrors: false,
         headerGeneratorOptions: {
@@ -43,7 +47,7 @@ async function fetchHtml(url, timeoutMs = 11000) {
           operatingSystems: ['macos', 'windows'],
         },
       });
-      const body = String(res.body || '');
+      const body = String(res.body || '').slice(0, 800000);
       const isCf = (res.statusCode === 403 || res.statusCode === 429) && /cf-mitigated|Just a moment/i.test(body);
       if (isCf && !useProxy) continue;
       if (res.statusCode >= 200 && res.statusCode < 400 && body) {
